@@ -52,7 +52,7 @@ Future<Note> addNote(String text) async {
 // ---------- DELETE /notes/{id} ----------
 Future<void> deleteNote(int id) async {
   final response = await http.delete(Uri.parse('$serverUrl/notes/$id'));
-  if (response.statusCode != 200) {
+  if (response.statusCode != 204) {
     throw Exception('Server error ${response.statusCode}');
   }
 }
